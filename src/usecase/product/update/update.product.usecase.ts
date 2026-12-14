@@ -1,4 +1,5 @@
 import ProductRepositoryInterface from "../../../domain/product/repository/product-repository.interface";
+import NotificationError from "../../../domain/@shared/notification/notification.error";
 import {
   InputUpdateProductDto,
   OutputUpdateProductDto,
@@ -13,6 +14,9 @@ export default class UpdateProductUseCase {
     const product = await this.productRepository.find(input.id);
     product.changeName(input.name);
     product.changePrice(input.price);
+    if (product.notification.hasErrors()) {
+      throw new NotificationError(product.notification.getErrors());
+    }
     await this.productRepository.update(product);
 
     return {

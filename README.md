@@ -81,3 +81,19 @@ Para executar os testes E2E de todos os endpoints da API, incluindo Customer:
 ```bash
 npm run test:e2e
 ```
+
+## Instruções para rodar os testes
+
+Execute a suíte completa (inclui verificação de tipos TypeScript antes do Jest):
+
+```bash
+npm test
+```
+
+Para executar somente os testes unitários da entidade `Product`:
+
+```bash
+npx jest src/domain/product/entity/product.spec.ts --runInBand
+```
+
+Os testes de integração usam SQLite em memória e não precisam de um banco de dados externo.

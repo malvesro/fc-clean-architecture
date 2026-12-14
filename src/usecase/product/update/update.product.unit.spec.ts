@@ -1,4 +1,5 @@
 import Product from "../../../domain/product/entity/product";
+import NotificationError from "../../../domain/@shared/notification/notification.error";
 import UpdateProductUseCase from "./update.product.usecase";
 
 const input = { id: "product-1", name: "Updated product", price: 250 };
@@ -44,6 +45,26 @@ describe("Unit test update product use case", () => {
     await expect(useCase.execute({ ...input, price: -1 })).rejects.toThrow(
       "Price must be greater than zero"
     );
+    expect(repository.update).not.toHaveBeenCalled();
+  });
+
+  it("reports all validation errors and does not persist the product", async () => {
+    const repository = mockRepository();
+    repository.find.mockResolvedValue(new Product(input.id, "Product 1", 100));
+    const useCase = new UpdateProductUseCase(repository);
+
+    let thrownError: unknown;
+    try {
+      await useCase.execute({ ...input, name: "", price: -1 });
+    } catch (error) {
+      thrownError = error;
+    }
+
+    expect(thrownError).toBeInstanceOf(NotificationError);
+    expect((thrownError as NotificationError).errors).toEqual([
+      { context: "product", message: "Name is required" },
+      { context: "product", message: "Price must be greater than zero" },
+    ]);
     expect(repository.update).not.toHaveBeenCalled();
   });
 });
