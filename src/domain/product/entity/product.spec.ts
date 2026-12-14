@@ -20,6 +20,13 @@ describe("Product unit tests", () => {
     );
   });
 
+  it("should accept a price of zero", () => {
+    const product = new Product("123", "Name", 0);
+
+    expect(product.price).toBe(0);
+    expect(product.notification.hasErrors()).toBe(false);
+  });
+
   it("should collect multiple validation errors before throwing", () => {
     let thrownError: unknown;
 
