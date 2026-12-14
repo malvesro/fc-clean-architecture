@@ -41,3 +41,43 @@ Para executar um teste específico, informe o caminho do arquivo, por exemplo:
 ```bash
 npx jest src/usecase/product/update/update.product.integration.spec.ts --runInBand
 ```
+
+---
+
+## API HTTP: Listagem de Produtos
+
+### Iniciar a API
+
+Após instalar as dependências, inicie o servidor:
+
+```bash
+npm run dev
+```
+
+Por padrão, a API ficará disponível em `http://localhost:3000`. É possível alterar a porta definindo a variável de ambiente `PORT`.
+
+### Consultar produtos
+
+Envie uma requisição `GET` para `/product`:
+
+```bash
+curl http://localhost:3000/product
+```
+
+A resposta tem status `200` e é retornada em JSON, no formato `{"products":[{"id":"...","name":"...","price":100}]}`. A API usa SQLite em memória; se não houver produtos cadastrados, o retorno será `{"products":[]}`.
+
+### Executar o teste E2E da listagem
+
+Para rodar somente o teste E2E de `GET /product`:
+
+```bash
+npx jest src/infrastructure/api/__tests__/product.e2e.spec.ts --runInBand
+```
+
+O teste prepara produtos no SQLite em memória, faz uma requisição HTTP real com Supertest e valida o status `200` e os dados retornados. Não é necessário iniciar o servidor separadamente.
+
+Para executar os testes E2E de todos os endpoints da API, incluindo Customer:
+
+```bash
+npm run test:e2e
+```

@@ -14,6 +14,7 @@
   },
   "scripts": {
     "test": "npm run tsc -- --noEmit && jest",
+    "test:e2e": "jest src/infrastructure/api/__tests__ --runInBand",
     "tsc": "tsc",
     "dev": "nodemon src/infrastructure/api/server.ts"
   },
